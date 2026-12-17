@@ -46,35 +46,94 @@
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <span class="badge">ГЛУБИННАЯ ПСИХОТЕРАПИЯ & ГИПНОЗ</span>
-                <h1>Найти верный ориентир, когда корабль сознания попал в шторм</h1>
-                <p>
-                    Когда стресс и тревога подрывают внутренний баланс, капитану нужен профессиональный штурман. Научно обоснованные трансовые техники, эриксоновский гипноз, КПТ и редкие международные методики для обретения целостности и гармонии.
-                </p>
-                <div class="hero-actions">
-                    <button onclick="openModal()" class="btn btn-primary">Записаться на сессию</button>
-                    <a href="#methods" class="btn btn-secondary">Изучить методики</a>
+   <!-- COMPACT HERO + ANNOUNCEMENTS BESIDE PHOTO -->
+    <section class="hero" style="padding: 95px 0 55px;">
+        <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; align-items: start;">
+            <!-- Left column: shorter intro + 2 announcements -->
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div style="background: rgba(18, 53, 65, 0.45); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 12px; padding: 22px;">
+                    <span class="badge" style="font-size: 0.72rem; letter-spacing: 0.08em;">ГЛУБИННАЯ ПСИХОТЕРАПИЯ &amp; ГИПНОЗ</span>
+                    <h1 style="font-size: clamp(1.45rem, 2.3vw, 1.95rem); line-height: 1.25; margin: 10px 0 8px;">
+                        Найти верный ориентир, когда корабль сознания попал в шторм
+                    </h1>
+                    <p style="font-size: 0.92rem; line-height: 1.55; color: #cbd5e1; margin: 0 0 14px;">
+                        Классическая психотерапия, эриксоновский гипноз, КПТ и редкие международные техники для внутренней опоры и ясности.
+                    </p>
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;">
+                        <button onclick="openModal()" class="btn btn-primary" style="padding: 9px 16px; font-size: 0.88rem;">Записаться</button>
+                        <a href="#methods" class="btn btn-secondary" style="padding: 9px 16px; font-size: 0.88rem;">Методики</a>
+                    </div>
+                    <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.82rem; color: #94a3b8; border-top: 1px solid rgba(212, 175, 55, 0.15); padding-top: 10px;">
+                        <span><strong style="color: #f4e2bb;">26+ лет</strong> опыта</span>
+                        <span><strong style="color: #f4e2bb;">4600+</strong> часов</span>
+                        <span><strong style="color: #f4e2bb;">ВЕИП</strong></span>
+                    </div>
                 </div>
-                <div class="hero-meta-grid">
-                    <div class="meta-item">
-                        <h4>26+ лет</h4>
-                        <p>в психологии и педагогике</p>
+
+                <!-- Announcement 1: New Year Subscription 2027 -->
+                <div style="background: #123540; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 20px;">
+                    <div style="color: #c5a059; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;">
+                        НОВОГОДНИЙ АБОНЕМЕНТ • 2027
                     </div>
-                    <div class="meta-item">
-                        <h4>4600+</h4>
-                        <p>часов консультаций</p>
+                    <h2 style="color: #f4e2bb; font-size: 1.12rem; line-height: 1.35; margin: 6px 0 8px;">
+                        Праздники пройдут, а бережная опора на себя останется с вами на весь 2027 год
+                    </h2>
+                    <p style="color: #d1dcdb; font-size: 0.86rem; line-height: 1.5; margin: 0 0 10px;">
+                        Индивидуальная работа с опорой на классическую психотерапию и бережные методы гипноза — чтобы отпустить усталость, снизить напряжение и найти ресурсы там, где логика бессильна.
+                    </p>
+                    <div style="color: #f4e2bb; font-size: 0.86rem; font-weight: 600; margin-bottom: 10px;">
+                        10 сессий — 25 000 ₽ <span style="color: #94a3b8; font-weight: 400;">(вместо 29 000 ₽ по 2 900 ₽; выгода 4 000 ₽)</span>
                     </div>
-                    <div class="meta-item">
-                        <h4>ВЕИП</h4>
-                        <p>академическая база</p>
+                    <details style="margin-bottom: 12px; font-size: 0.83rem; color: #cbd5e1;">
+                        <summary style="color: #c5a059; cursor: pointer; font-weight: 600;">Подробнее и подарочный формат</summary>
+                        <p style="margin: 8px 0 0; line-height: 1.5;">
+                            Количество праздничных абонементов ограничено. Можно оформить для себя или в подарок близкому человеку для ясности мыслей, внутренней тишины и мягкого входа в новый цикл.
+                        </p>
+                    </details>
+                    <button onclick="openModal()" class="btn btn-primary" style="width: 100%; padding: 9px 14px; font-size: 0.88rem;">
+                        Забронировать абонемент
+                    </button>
+                </div>
+
+                <!-- Announcement 2: Therapeutic Trance Course -->
+                <div style="background: #123540; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 20px;">
+                    <div style="color: #c5a059; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;">
+                        КУРС ДЛЯ СПЕЦИАЛИСТОВ
                     </div>
+                    <h2 style="color: #f4e2bb; font-size: 1.12rem; line-height: 1.35; margin: 6px 0 8px;">
+                        «Искусство терапевтического транса: гипноз, внимание, осознанность»
+                    </h2>
+                    <p style="color: #d1dcdb; font-size: 0.86rem; line-height: 1.5; margin: 0 0 8px;">
+                        Курс Ассоциации практической психологии Инессы Симакиной (психолог, гипнотерапевт, профайлер, редактор ВЕИП) для психологов и специалистов помогающих профессий.
+                    </p>
+                    <div style="color: #e2e8f0; font-size: 0.84rem; line-height: 1.45; margin-bottom: 10px;">
+                        <strong>График:</strong> по средам 1 раз в 2 недели, 19:00–21:00 (10 занятий)<br>
+                        <strong>Стоимость:</strong> 1 900 ₽ / занятие или 15 000 ₽ весь курс
+                    </div>
+                    <details style="margin-bottom: 12px; font-size: 0.82rem; color: #cbd5e1;">
+                        <summary style="color: #c5a059; cursor: pointer; font-weight: 600;">Программа (10 занятий) и сертификат</summary>
+                        <ol style="margin: 8px 0 6px; padding-left: 18px; line-height: 1.5;">
+                            <li>История гипноза</li>
+                            <li>Методы подстройки и погружения в гипноз</li>
+                            <li>Гипнотические сценарии</li>
+                            <li>Гипноз как способ активации вытесненных воспоминаний</li>
+                            <li>Гипноз для работы с психосоматикой</li>
+                            <li>Гипноз для работы с зависимостями</li>
+                            <li>Африканский трехсессионный гипноз</li>
+                            <li>Французские методы направленной визуализации</li>
+                            <li>Китайские методы психотерапии образной коммуникации</li>
+                            <li>Постгипнотическая индукция и самогипноз</li>
+                        </ol>
+                        <p style="margin: 0; color: #94a3b8;">После экзамена — сертификат и возможность вступления в «Ассоциацию практической психологии».</p>
+                    </details>
+                    <button onclick="openModal()" class="btn btn-primary" style="width: 100%; padding: 9px 14px; font-size: 0.88rem;">
+                        Записаться на курс
+                    </button>
                 </div>
             </div>
-            <div class="hero-profile-card">
+
+            <!-- Right column: photo card -->
+            <div class="hero-profile-card" style="position: sticky; top: 90px;">
                 <img src="profile.jpg" alt="Инесса Симакина" class="hero-profile-img">
                 <h3 style="color:#ffffff; font-size:1.2rem;">Инесса Симакина</h3>
                 <p style="color:#c5a059; font-size:0.88rem; margin-top:4px;">Психолог, Гипнотерапевт, Супервизор, Автор книг</p>
