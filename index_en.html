@@ -9,16 +9,80 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        /* Рамки у методик и курсов кинотерапии появляются строго при наведении */
+        /* Hover frames for methods & film therapy cards */
         .methods-grid .method-card,
         .materials-grid .material-card {
-            border: 1px solid rgba(212, 175, 55, 0.15) !important;
+            border: 1px solid rgba(212, 175, 55, 0.18) !important;
             transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
         }
         .methods-grid .method-card:hover,
         .materials-grid .material-card:hover {
             border-color: #d4af37 !important;
-            transform: translateY(-5px);
+            transform: translateY(-4px);
+        }
+
+        /* Compact hero so 4 tabs sit cleanly above taskbar */
+        .hero {
+            padding: 34px 0 !important;
+        }
+
+        /* Parallel Workspace Tabs (Inessa Emerald & Gold Palette) */
+        .workspace-nav-bar {
+            background-color: #081920;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.45);
+            padding: 14px 0;
+            scroll-margin-top: 80px;
+        }
+        .workspace-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        .wtab-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            background-color: #102a33;
+            color: #f4e2bb;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-top: 3px solid rgba(212, 175, 55, 0.35);
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+        }
+        .wtab-btn:hover {
+            background-color: #163a46;
+            border-color: #d4af37;
+            border-top-color: #d4af37;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+        .wtab-btn.active {
+            background-color: #c5a059;
+            color: #081920;
+            border-color: #c5a059;
+            border-top: 3px solid #ffffff;
+            box-shadow: 0 6px 18px rgba(197, 160, 89, 0.35);
+        }
+        .workspace-view.hidden {
+            display: none;
+        }
+        @media (max-width: 902px) {
+            .workspace-tabs {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 540px) {
+            .workspace-tabs {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -26,43 +90,41 @@
     <!-- NAVBAR -->
     <header class="navbar">
         <div class="container nav-container">
-            <a href="#" class="brand-logo-container">
+            <a href="#" onclick="switchWorkspaceTab('practice', true); return false;" class="brand-logo-container">
                 <div class="brand-text-block">
                     <span class="brand-title">Association of Practical Psychology</span>
                     <span class="brand-motto">Inessa Simakina's Hypnotherapy Practice</span>
                 </div>
             </a>
             <nav class="nav-menu">
-                <a href="index_en.html#about" class="nav-link">About Expert</a>
-                <a href="index_en.html#methods" class="nav-link">Methods</a>
-                <a href="index_en.html#requests" class="nav-link">Requests</a>
-                <a href="index_en.html#books" class="nav-link">Books</a>
-                <a href="reviews.html" class="nav-link">Reviews</a>
-                <a href="articles_en.html" class="nav-link">Articles</a>
-                <a href="media.html" class="nav-link">Videos</a>
+                <a href="?tab=practice" onclick="switchWorkspaceTab('practice', true); return false;" class="nav-link">Requests &amp; Methods</a>
+                <a href="?tab=about" onclick="switchWorkspaceTab('about', true); return false;" class="nav-link">About &amp; Reviews</a>
+                <a href="?tab=library" onclick="switchWorkspaceTab('library', true); return false;" class="nav-link">Books &amp; Articles</a>
+                <a href="?tab=media" onclick="switchWorkspaceTab('media', true); return false;" class="nav-link">Videos &amp; Courses</a>
                 <a href="index.html" class="nav-link" style="color: #c5a059; font-weight: 700;">RU</a>
-                <button onclick="openModal()" class="btn btn-primary">Book Session</button>
+                <button type="button" onclick="openModal()" class="btn btn-primary">Book Session</button>
             </nav>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
+    <!-- COMPACT HERO -->
     <section class="hero">
         <div class="container">
             <div class="hero-content">
-                <span class="badge">DEEP PSYCHOTHERAPY & HYPNOSIS</span>
+                <span class="badge">DEEP PSYCHOTHERAPY &amp; HYPNOSIS</span>
                 <h1>Finding the right bearing when the ship of consciousness hits a storm</h1>
                 <p>
                     When stress and anxiety undermine your internal balance, a captain needs a professional navigator. Scientifically proven trance techniques, Erickson hypnotherapy, CBT, and rare international methods to achieve wholeness and harmony.
                 </p>
                 <div class="hero-actions">
-                    <button onclick="openModal()" class="btn btn-primary">Book a Session</button>
-                    <a href="#methods" class="btn btn-secondary">Explore Methods</a>
+                    <button type="button" onclick="openModal()" class="btn btn-primary">Book a Session</button>
+                    <button type="button" onclick="switchWorkspaceTab('practice', true)" class="btn btn-secondary">Explore Methods</button>
+                    <button type="button" onclick="switchWorkspaceTab('media', true)" class="btn btn-secondary">Watch Videos</button>
                 </div>
                 <div class="hero-meta-grid">
                     <div class="meta-item">
                         <h4>26+ years</h4>
-                        <p>in psychology & education</p>
+                        <p>in psychology &amp; education</p>
                     </div>
                     <div class="meta-item">
                         <h4>4600+</h4>
@@ -82,304 +144,351 @@
         </div>
     </section>
 
-    <!-- THOUGHTS / REQUESTS -->
-    <section id="requests" class="thoughts-section">
+    <!-- 4 PARALLEL WORKSPACE TABS -->
+    <div id="workspace-nav" class="workspace-nav-bar">
         <div class="container">
-            <span class="sub-heading text-center">FAMILIAR THOUGHTS?</span>
-            <h2 class="section-title text-center">What requests clients come to us with</h2>
-            <p class="section-desc text-center">If you recognize yourself in even one of these statements, you can receive caring professional help.</p>
-            
-            <div class="thoughts-grid">
-                <div class="thought-card">"My husband and I frequently argue, and attraction has faded..."</div>
-                <div class="thought-card">"I can't cope with my emotions and constantly feel anxious."</div>
-                <div class="thought-card">"I'm afraid to ride the subway or appear in crowded places."</div>
-                <div class="thought-card">"I feel emotionally burned out and don't know where to move next."</div>
-                <div class="thought-card">"I lack self-confidence, it's hard for me to set personal boundaries."</div>
-                <div class="thought-card">"My child lies, shows aggression, or shuts down from me."</div>
+            <div class="workspace-tabs">
+                <button type="button" id="wtab-practice" class="wtab-btn active" onclick="switchWorkspaceTab('practice', false)">
+                    Requests &amp; Methods
+                </button>
+                <button type="button" id="wtab-about" class="wtab-btn" onclick="switchWorkspaceTab('about', false)">
+                    About Expert &amp; Reviews
+                </button>
+                <button type="button" id="wtab-library" class="wtab-btn" onclick="switchWorkspaceTab('library', false)">
+                    Books &amp; Articles
+                </button>
+                <button type="button" id="wtab-media" class="wtab-btn" onclick="switchWorkspaceTab('media', false)">
+                    Videos &amp; Film Therapy
+                </button>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <div class="about-grid">
-                <div>
-                    <span class="sub-heading">EDUCATION & EXPERIENCE</span>
-                    <h2>Inessa Vladimirovna Simakina</h2>
-                    <p style="color:#94a3b8; margin-top:15px;">
-                        Psychologist, hypnotherapist, profiler, editor of scientific courses and collections at the East-European Institute of Psychoanalysis (EEIP). Organizer and expert of international psychological conferences.
-                    </p>
-                    <ul class="about-text-list">
-                        <li>East-European Institute of Psychoanalysis (Psychological Counseling)</li>
-                        <li>Best Erickson Hypnotherapy techniques for life and health</li>
-                        <li>Integrative psychotherapy for neuroses, anxiety, and panic attacks</li>
-                        <li>Short-term psychotherapy for sexual dysfunctions and psychosomatics</li>
-                        <li>Over 450 hours of personal therapy, supervision, and intervision</li>
-                        <li>Multicultural sensitivities (consultations in Russian and English)</li>
-                    </ul>
+    <main>
+    <!-- =================================================================== -->
+    <!-- TAB 1: REQUESTS & METHODS (?tab=practice)                           -->
+    <!-- =================================================================== -->
+    <div id="view-practice" class="workspace-view">
+        <section id="requests" class="thoughts-section">
+            <div class="container">
+                <span class="sub-heading text-center">FAMILIAR THOUGHTS?</span>
+                <h2 class="section-title text-center">What requests clients come to us with</h2>
+                <p class="section-desc text-center">If you recognize yourself in even one of these statements, you can receive caring professional help.</p>
+
+                <div class="thoughts-grid">
+                    <div class="thought-card">"My husband and I frequently argue, and attraction has faded..."</div>
+                    <div class="thought-card">"I can't cope with my emotions and constantly feel anxious."</div>
+                    <div class="thought-card">"I'm afraid to ride the subway or appear in crowded places."</div>
+                    <div class="thought-card">"I feel emotionally burned out and don't know where to move next."</div>
+                    <div class="thought-card">"I lack self-confidence, it's hard for me to set personal boundaries."</div>
+                    <div class="thought-card">"My child lies, shows aggression, or shuts down from me."</div>
                 </div>
-                <div>
-                    <div style="background-color:#162232; padding:30px; border-radius:12px; border:1px solid #1e293b;">
-                        <h3 style="color:#c5a059; margin-bottom:15px;">Author's Programs & Projects</h3>
-                        <p style="color:#94a3b8; font-size:0.92rem; line-height:1.6;">
-                            • Training "Development of Communication Skills and Confidence"<br>
-                            • Course "Theory of Deception: Profiling at 5+"<br>
-                            • Program "Partner Choice and Harmonious Relationships"<br>
-                            • Project "Online Theatre of Emotions" & Film Club<br>
-                            • Support & supervision groups for novice specialists
+            </div>
+        </section>
+
+        <section id="methods" class="methods-section">
+            <div class="container">
+                <span class="sub-heading text-center">EFFECTIVE TOOLS</span>
+                <h2 class="section-title text-center">Psychotherapeutic Methods</h2>
+                <p class="section-desc text-center">A combination of traditional psychoanalysis, CBT, and rare international trance practices.</p>
+                <div class="methods-grid">
+                    <div class="method-card">
+                        <span style="color:#c5a059; font-size:0.75rem; font-weight:700;">INTERNATIONAL PRACTICE (SOUTH AFRICA)</span>
+                        <h3 style="margin-top:5px;">African Hypnotherapy</h3>
+                        <p>A unique 3-session trance therapy course. Allows working through deep psychosomatics, fears, blocks, and unlocking internal potential ("awakening the inner lion").</p>
+                    </div>
+                    <div class="method-card">
+                        <span style="color:#c5a059; font-size:0.75rem; font-weight:700;">EASTERN TECHNIQUE (CHINA)</span>
+                        <h3 style="margin-top:5px;">Imaged Communication (ICP)</h3>
+                        <p>Psychotherapy based on Eastern philosophy, Buddhism, and Taoism (by Zhu Jianjun). Gentle work with the unconscious through symbols and images.</p>
+                    </div>
+                    <div class="method-card">
+                        <h3>Cognitive Behavioral Therapy (CBT)</h3>
+                        <p>Evidence-based approach for working with panic attacks, depression, catastrophizing, and negative cognitive patterns.</p>
+                    </div>
+                    <div class="method-card">
+                        <h3>Erickson Hypnosis &amp; IFT</h3>
+                        <p>Gentle trance states for addressing psychosomatic symptoms, deep-seated trauma, and metabolic disruptions.</p>
+                    </div>
+                    <div class="method-card">
+                        <h3>Family Therapy &amp; Sexology</h3>
+                        <p>Overcoming crises at 3, 7, and 10 years of marriage, resolving infidelity, restoring attraction and harmonious communication in couples.</p>
+                    </div>
+                    <div class="method-card">
+                        <h3>Film Therapy &amp; Art Therapy</h3>
+                        <p>Therapy through the analysis of artistic imagery, cinematic works, and symbols to process repressed emotions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: ABOUT EXPERT & REVIEWS (?tab=about)                          -->
+    <!-- =================================================================== -->
+    <div id="view-about" class="workspace-view hidden" style="display:none;">
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-grid">
+                    <div>
+                        <span class="sub-heading">EDUCATION &amp; EXPERIENCE</span>
+                        <h2>Inessa Vladimirovna Simakina</h2>
+                        <p style="color:#94a3b8; margin-top:15px;">
+                            Psychologist, hypnotherapist, profiler, editor of scientific courses and collections at the East-European Institute of Psychoanalysis (EEIP). Organizer and expert of international psychological conferences.
                         </p>
+                        <ul class="about-text-list">
+                            <li>East-European Institute of Psychoanalysis (Psychological Counseling)</li>
+                            <li>Best Erickson Hypnotherapy techniques for life and health</li>
+                            <li>Integrative psychotherapy for neuroses, anxiety, and panic attacks</li>
+                            <li>Short-term psychotherapy for sexual dysfunctions and psychosomatics</li>
+                            <li>Over 450 hours of personal therapy, supervision, and intervision</li>
+                            <li>Multicultural sensitivities (consultations in Russian and English)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div style="background-color:#162232; padding:30px; border-radius:12px; border:1px solid rgba(212, 175, 55, 0.25);">
+                            <h3 style="color:#c5a059; margin-bottom:15px;">Author's Programs &amp; Projects</h3>
+                            <p style="color:#94a3b8; font-size:0.92rem; line-height:1.6;">
+                                • Training "Development of Communication Skills and Confidence"<br>
+                                • Course "Theory of Deception: Profiling at 5+"<br>
+                                • Program "Partner Choice and Harmonious Relationships"<br>
+                                • Project "Online Theatre of Emotions" &amp; Film Club<br>
+                                • Support &amp; supervision groups for novice specialists
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- METHODS & EXCLUSIVES -->
-    <section id="methods" class="methods-section">
-        <div class="container">
-            <span class="sub-heading text-center">EFFECTIVE TOOLS</span>
-            <h2 class="section-title text-center">Psychotherapeutic Methods</h2>
-            <p class="section-desc text-center">A combination of traditional psychoanalysis, CBT, and rare international trance practices.</p>
-            <div class="methods-grid">
-                <div class="method-card">
-                    <span style="color:#c5a059; font-size:0.75rem; font-weight:700;">INTERNATIONAL PRACTICE (SOUTH AFRICA)</span>
-                    <h3 style="margin-top:5px;">African Hypnotherapy</h3>
-                    <p>A unique 3-session trance therapy course. Allows working through deep psychosomatics, fears, blocks, and unlocking internal potential ("awakening the inner lion").</p>
-                </div>
-                <div class="method-card">
-                    <span style="color:#c5a059; font-size:0.75rem; font-weight:700;">EASTERN TECHNIQUE (CHINA)</span>
-                    <h3 style="margin-top:5px;">Imaged Communication (ICP)</h3>
-                    <p>Psychotherapy based on Eastern philosophy, Buddhism, and Taoism (by Zhu Jianjun). Gentle work with the unconscious through symbols and images.</p>
-                </div>
-                <div class="method-card">
-                    <h3>Cognitive Behavioral Therapy (CBT)</h3>
-                    <p>Evidence-based approach for working with panic attacks, depression, catastrophizing, and negative cognitive patterns.</p>
-                </div>
-                <div class="method-card">
-                    <h3>Erickson Hypnosis & IFT</h3>
-                    <p>Gentle trance states for addressing psychosomatic symptoms, deep-seated trauma, and metabolic disruptions.</p>
-                </div>
-                <div class="method-card">
-                    <h3>Family Therapy & Sexology</h3>
-                    <p>Overcoming crises at 3, 7, and 10 years of marriage, resolving infidelity, restoring attraction and harmonious communication in couples.</p>
-                </div>
-                <div class="method-card">
-                    <h3>Film Therapy & Art Therapy</h3>
-                    <p>Therapy through the analysis of artistic imagery, cinematic works, and symbols to process repressed emotions.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+        <section id="reviews" class="reviews-section">
+            <div class="container">
+                <span class="sub-heading text-center">CLIENT &amp; COLLEAGUE REVIEWS</span>
+                <h2 class="section-title text-center">Stories of Transformation</h2>
 
-    <!-- BOOKS SECTION -->
-    <section id="books" class="books-section">
-        <div class="container">
-            <span class="sub-heading text-center">PUBLICATIONS</span>
-            <h2 class="section-title text-center">Books by Inessa Simakina</h2>
-            
-            <div class="books-grid">
-                <div class="book-card">
-                    <h3>"Love is a Choice"</h3>
-                    <p>A book about the psychology of harmonious relationships, conscious partner selection, and overcoming codependent scenarios.</p>
-                    <a href="https://www.litres.ru/71501662/" target="_blank" class="btn btn-secondary">Read on LitRes &rarr;</a>
-                </div>
-                <div class="book-card">
-                    <h3>"Theory and Practice of Deception"</h3>
-                    <p>A practical guide to profiling, recognizing verbal and non-verbal manipulations in business and everyday life.</p>
-                    <a href="https://www.litres.ru/book/inessa-simakina/teoriya-i-praktika-obmana-profayling-na-pyat-s-plusom-72194455/" target="_blank" class="btn btn-secondary">Buy on LitRes &rarr;</a>
-                </div>
-                <div class="book-card">
-                    <h3>"Film Therapy"</h3>
-                    <p>Addressing mental disorders, anxiety, and neuroses through deep psychological analysis of world cinema.</p>
-                    <a href="https://www.litres.ru/73977451/" target="_blank" class="btn btn-secondary">Buy on LitRes &rarr;</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- REVIEWS SECTION -->
-    <section id="reviews" class="reviews-section">
-        <div class="container">
-            <span class="sub-heading text-center">CLIENT & COLLEAGUE REVIEWS</span>
-            <h2 class="section-title text-center">Stories of Transformation</h2>
-            
-            <div class="reviews-grid">
-                <div class="review-card">
-                    <p>"Inessa corrected psychosomatic illnesses that arose from psychological trauma. With the help of Erickson hypnosis, medications finally started working in a way endocrinologists couldn't achieve for 20 years!"</p>
-                    <div class="review-author">— Andrey Cherkassky</div>
-                </div>
-                <div class="review-card">
-                    <p>"Inessa is a great therapist. Her English is perfect, she has multicultural sensitivities. After each session I immediately felt better. I approached her for couple's therapy and she helped a lot."</p>
-                    <div class="review-author">— Alexandra (Couple's Therapy)</div>
-                </div>
-                <div class="review-card">
-                    <p>"Literally in a few sessions we sorted out the core problem and found solutions. Our marriage got a second life! Thank you so much for restoring our harmony."</p>
-                    <div class="review-author">— Sergey</div>
-                </div>
-            </div>
-        </div>
-        <div style="text-align: center; margin-top: 40px;">
-            <a href="reviews.html" class="btn-primary" style="padding: 14px 32px; font-size: 1rem;">
-                Read all client reviews (18) →
-            </a>
-        </div>
-    </section>
-
-    <!-- ARTICLES SECTION PREVIEW -->
-    <section id="articles" style="padding: 80px 0; background: rgba(10, 31, 38, 0.5);">
-        <div class="container">
-            <span class="sub-heading text-center">SCIENTIFIC & PUBLICISTIC MATERIALS</span>
-            <h2 class="section-title text-center">Articles and Publications</h2>
-            
-            <div class="reviews-grid" style="margin-top: 40px;">
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">History of Hypnosis</span>
-                        <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Hypnosis, Will, and Self-Awareness in 19th-Century Russian Psychology</h3>
-                        <p class="review-text" style="font-size: 0.9rem; color: #d1dcdb; line-height: 1.6;">Study of hypnotic suggestions on patients' self-awareness and will in the works of domestic scientists and philosophers of the late 19th century.</p>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <p>"Inessa corrected psychosomatic illnesses that arose from psychological trauma. With the help of Erickson hypnosis, medications finally started working in a way endocrinologists couldn't achieve for 20 years!"</p>
+                        <div class="review-author">— Andrey Cherkassky</div>
                     </div>
-                </div>
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Hypnoanalysis & Memory</span>
-                        <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Hypnosis as a Way to Activate Repressed Memories</h3>
-                        <p class="review-text" style="font-size: 0.9rem; color: #d1dcdb; line-height: 1.6;">Analysis of memory mechanisms, regression techniques, and examples of successful trauma therapy from clinical practice.</p>
+                    <div class="review-card">
+                        <p>"Inessa is a great therapist. Her English is perfect, she has multicultural sensitivities. After each session I immediately felt better. I approached her for couple's therapy and she helped a lot."</p>
+                        <div class="review-author">— Alexandra (Couple's Therapy)</div>
                     </div>
-                </div>
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Theory & Practice</span>
-                        <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Convergence of Hypnosis and Psychoanalysis</h3>
-                        <p class="review-text" style="font-size: 0.9rem; color: #d1dcdb; line-height: 1.6;">Synthesis of classical psychoanalysis and modern hypnotherapy areas for working with anxiety, depression, and resistance.</p>
+                    <div class="review-card">
+                        <p>"Literally in a few sessions we sorted out the core problem and found solutions. Our marriage got a second life! Thank you so much for restoring our harmony."</p>
+                        <div class="review-author">— Sergey</div>
                     </div>
                 </div>
             </div>
             <div style="text-align: center; margin-top: 40px;">
-                <a href="articles_en.html" class="btn-primary" style="padding: 14px 32px; font-size: 1rem;">
-                    Read all articles and publications →
+                <a href="reviews.html" class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;">
+                    Read all client reviews (18) →
                 </a>
             </div>
-        </div>
-    </section>
+        </section>
+    </div>
 
-    <!-- VIDEO SECTION PREVIEW -->
-    <section id="videos-preview" style="padding: 80px 0; background: rgba(15, 45, 55, 0.4);">
-        <div class="container">
-            <span class="sub-heading text-center">VIDEO ARCHIVE & WEBINARS</span>
-            <h2 class="section-title text-center">Open Online Meetings</h2>
-            
-            <div class="reviews-grid" style="margin-top: 40px;">
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Parenting Living Room</span>
-                        <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Manipulations and Fears</h3>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <a href="https://vkvideo.ru/video-170488771_456239041?t=10m31s" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Watch video ▶</a>
-                    </div>
-                </div>
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Conscious Relationships</span>
-                        <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Separation</h3>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <a href="https://vkvideo.ru/video-170488771_456239042?pl=5696666_55002254" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Watch video ▶</a>
-                    </div>
-                </div>
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Conscious Relationships</span>
-                        <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Traps of Jealousy</h3>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <a href="https://vkvideo.ru/video-170488771_456239044?pl=5696666_55002254&t=15s" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Watch video ▶</a>
-                    </div>
-                </div>
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Conscious Relationships</span>
-                        <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">We Choose, We Are Chosen</h3>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <a href="https://vkvideo.ru/video-170488771_456239049?pl=5696666_55002254" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Watch video ▶</a>
-                    </div>
-                </div>
-            </div>
-            <div style="text-align: center; margin-top: 40px;">
-                <a href="media.html" class="btn-primary" style="padding: 14px 32px; font-size: 1rem;">
-                    Watch all videos and webinars →
-                </a>
-            </div>
-        </div>
-    </section>
+    <!-- =================================================================== -->
+    <!-- TAB 3: BOOKS & ARTICLES (?tab=library)                              -->
+    <!-- =================================================================== -->
+    <div id="view-library" class="workspace-view hidden" style="display:none;">
+        <section id="books" class="books-section">
+            <div class="container">
+                <span class="sub-heading text-center">PUBLICATIONS</span>
+                <h2 class="section-title text-center">Books by Inessa Simakina</h2>
 
-    <!-- COURSE: FILM THERAPY -->
-    <section class="materials-section" style="padding: 60px 0; background-color: #0b252d; color: #e2e8f0;">
-        <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
-            <h2 style="color: #C5A059; font-size: 2rem; margin-bottom: 25px; text-align: center;">Course: Film Therapy</h2>
-            <div class="materials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
-                <a href="https://cloud.mail.ru/public/1sjP/q3kdqzXkN" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">"Daaaaaali!"</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/g6g2/oeYmKcyPz" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Partner Choice</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/MkZh/5AAN9PC7f" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Day of the Week</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/tXfg/sHbERKmJL" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Heretic</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/ecLf/yCpJe7CW6" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">PTSD</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/zSPn/N2z9Vxy7k" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Film Therapy for Family & Couples</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/v4Cy/yY6pRU2dn" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Film Therapy for Codependency</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/WH6J/inzpWiMA2" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Film Therapy for Anxiety Disorders</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/WrM8/s9JtkmPbX" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Megalopolis</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/BkTd/DHNNY2S1x" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Narcissism</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/Zpqv/Fdnv8ZUeu" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Family Crises and How to Overcome Them</div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- AUDIO TRANCE -->
-    <section class="audio-section" style="padding: 20px 0 60px 0; background-color: #0b252d; color: #e2e8f0;">
-        <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
-            <div style="background: #123540; border: 1px solid rgba(197, 160, 89, 0.3); padding: 25px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-                <div>
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">AUDIO TRANCE</div>
-                    <div style="font-size: 1.15rem; font-weight: 600; color: #fff;">Weight Loss Trance (trans_na_pokhudenie.mp3)</div>
+                <div class="books-grid">
+                    <div class="book-card">
+                        <h3>"Love is a Choice"</h3>
+                        <p>A book about the psychology of harmonious relationships, conscious partner selection, and overcoming codependent scenarios.</p>
+                        <a href="https://www.litres.ru/71501662/" target="_blank" class="btn btn-secondary">Read on LitRes &rarr;</a>
+                    </div>
+                    <div class="book-card">
+                        <h3>"Theory and Practice of Deception"</h3>
+                        <p>A practical guide to profiling, recognizing verbal and non-verbal manipulations in business and everyday life.</p>
+                        <a href="https://www.litres.ru/book/inessa-simakina/teoriya-i-praktika-obmana-profayling-na-pyat-s-plusom-72194455/" target="_blank" class="btn btn-secondary">Buy on LitRes &rarr;</a>
+                    </div>
+                    <div class="book-card">
+                        <h3>"Film Therapy"</h3>
+                        <p>Addressing mental disorders, anxiety, and neuroses through deep psychological analysis of world cinema.</p>
+                        <a href="https://www.litres.ru/73977451/" target="_blank" class="btn btn-secondary">Buy on LitRes &rarr;</a>
+                    </div>
                 </div>
-                <a href="https://cloud.mail.ru/public/ZTKL/zfpAcxp73" target="_blank" style="background-color: #C5A059; color: #0b252d; padding: 12px 24px; border-radius: 6px; font-weight: 600; text-decoration: none; display: inline-block;">Listen / Download</a>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section id="articles" style="padding: 60px 0 80px 0; background: rgba(10, 31, 38, 0.5);">
+            <div class="container">
+                <span class="sub-heading text-center">SCIENTIFIC &amp; PUBLICISTIC MATERIALS</span>
+                <h2 class="section-title text-center">Articles and Publications</h2>
+
+                <div class="reviews-grid" style="margin-top: 35px;">
+                    <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">History of Hypnosis</span>
+                            <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Hypnosis, Will, and Self-Awareness in 19th-Century Russian Psychology</h3>
+                            <p class="review-text" style="font-size: 0.9rem; color: #d1dcdb; line-height: 1.6;">Study of hypnotic suggestions on patients' self-awareness and will in the works of domestic scientists and philosophers of the late 19th century.</p>
+                        </div>
+                    </div>
+                    <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Hypnoanalysis &amp; Memory</span>
+                            <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Hypnosis as a Way to Activate Repressed Memories</h3>
+                            <p class="review-text" style="font-size: 0.9rem; color: #d1dcdb; line-height: 1.6;">Analysis of memory mechanisms, regression techniques, and examples of successful trauma therapy from clinical practice.</p>
+                        </div>
+                    </div>
+                    <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Theory &amp; Practice</span>
+                            <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Convergence of Hypnosis and Psychoanalysis</h3>
+                            <p class="review-text" style="font-size: 0.9rem; color: #d1dcdb; line-height: 1.6;">Synthesis of classical psychoanalysis and modern hypnotherapy areas for working with anxiety, depression, and resistance.</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 35px;">
+                    <a href="articles_en.html" class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;">
+                        Read all articles and publications →
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: VIDEOS, FILM THERAPY & AUDIO (?tab=media)                    -->
+    <!-- =================================================================== -->
+    <div id="view-media" class="workspace-view hidden" style="display:none;">
+        <!-- NEW FEATURED VIDEO SLOT -->
+        <section style="padding: 45px 0 20px 0; background: rgba(15, 45, 55, 0.4);">
+            <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
+                <div style="background: #123540; border: 1px solid #d4af37; padding: 26px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <div style="font-size: 0.75rem; color: #d4af37; font-weight: 700; letter-spacing: 1px; margin-bottom: 6px;">NEW VIDEO RELEASE</div>
+                        <div style="font-size: 1.25rem; font-weight: 700; color: #ffffff; margin-bottom: 4px;">Latest Session &amp; Commentary by Inessa Simakina</div>
+                        <div style="font-size: 0.9rem; color: #d1dcdb;">Practical insights on restoring inner calm, handling anxiety, and personal boundaries.</div>
+                    </div>
+                    <a href="https://vkvideo.ru/video-170488771_456239060?pl=-170488771_10" target="_blank" class="btn btn-primary" style="padding: 12px 26px;">Watch New Video ▶</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="videos-preview" style="padding: 50px 0 60px 0; background: rgba(15, 45, 55, 0.4);">
+            <div class="container">
+                <span class="sub-heading text-center">VIDEO ARCHIVE &amp; WEBINARS</span>
+                <h2 class="section-title text-center">Open Online Meetings</h2>
+
+                <div class="reviews-grid" style="margin-top: 35px;">
+                    <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Parenting Living Room</span>
+                            <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Manipulations and Fears</h3>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <a href="https://vkvideo.ru/video-170488771_456239041?t=10m31s" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Watch video ▶</a>
+                        </div>
+                    </div>
+                    <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Conscious Relationships</span>
+                            <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Separation</h3>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <a href="https://vkvideo.ru/video-170488771_456239042?pl=5696666_55002254" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Watch video ▶</a>
+                        </div>
+                    </div>
+                    <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Conscious Relationships</span>
+                            <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Traps of Jealousy</h3>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <a href="https://vkvideo.ru/video-170488771_456239044?pl=5696666_55002254&t=15s" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Watch video ▶</a>
+                        </div>
+                    </div>
+                    <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.18); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
+                        <div>
+                            <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Conscious Relationships</span>
+                            <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">We Choose, We Are Chosen</h3>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <a href="https://vkvideo.ru/video-170488771_456239049?pl=5696666_55002254" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Watch video ▶</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 35px;">
+                    <a href="media.html" class="btn btn-primary" style="padding: 14px 32px; font-size: 1rem;">
+                        Watch all videos and webinars →
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="materials-section" style="padding: 50px 0; background-color: #0b252d; color: #e2e8f0;">
+            <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
+                <h2 style="color: #C5A059; font-size: 2rem; margin-bottom: 25px; text-align: center;">Course: Film Therapy</h2>
+                <div class="materials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
+                    <a href="https://cloud.mail.ru/public/1sjP/q3kdqzXkN" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">"Daaaaaali!"</div>
+                    </a>
+                    <a href="https://cloud.mail.ru/public/g6g2/oeYmKcyPz" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">Partner Choice</div>
+                    </a>
+                    <a href="https://cloud.mail.ru/public/MkZh/5AAN9PC7f" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">Day of the Week</div>
+                    </a>
+                    <a href="https://cloud.mail.ru/public/tXfg/sHbERKmJL" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">Heretic</div>
+                    </a>
+                    <a href="https://cloud.mail.ru/public/ecLf/yCpJe7CW6" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">PTSD</div>
+                    </a>
+                    <a href="https://cloud.mail.ru/public/zSPn/N2z9Vxy7k" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">Film Therapy for Family &amp; Couples</div>
+                    </a>
+                    <a href="https://cloud.mail.ru/public/v4Cy/yY6pRU2dn" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">Film Therapy for Codependency</div>
+                    </a>
+                    <a href="https://cloud.mail.ru/public/WH6J/inzpWiMA2" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">Film Therapy for Anxiety Disorders</div>
+                    </a>
+                    <a href="https://cloud.mail.ru/public/WrM8/s9JtkmPbX" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">Megalopolis</div>
+                    </a>
+                    <a href="https://cloud.mail.ru/public/BkTd/DHNNY2S1x" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">Narcissism</div>
+                    </a>
+                    <a href="https://cloud.mail.ru/public/Zpqv/Fdnv8ZUeu" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">VIDEO</div>
+                        <div style="font-size: 1.05rem; font-weight: 600;">Family Crises and How to Overcome Them</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="audio-section" style="padding: 20px 0 60px 0; background-color: #0b252d; color: #e2e8f0;">
+            <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
+                <div style="background: #123540; border: 1px solid rgba(197, 160, 89, 0.3); padding: 25px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
+                    <div>
+                        <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">AUDIO TRANCE</div>
+                        <div style="font-size: 1.15rem; font-weight: 600; color: #fff;">Weight Loss Trance (trans_na_pokhudenie.mp3)</div>
+                    </div>
+                    <a href="https://cloud.mail.ru/public/ZTKL/zfpAcxp73" target="_blank" style="background-color: #C5A059; color: #0b252d; padding: 12px 24px; border-radius: 6px; font-weight: 600; text-decoration: none; display: inline-block;">Listen / Download</a>
+                </div>
+            </div>
+        </section>
+    </div>
+    </main>
 
     <!-- FOOTER -->
     <footer>
@@ -408,6 +517,42 @@
     </div>
 
     <script>
+    function switchWorkspaceTab(tabName, shouldScroll) {
+        var validTabs = ['practice', 'about', 'library', 'media'];
+        if (validTabs.indexOf(tabName) === -1) tabName = 'practice';
+
+        for (var i = 0; i < validTabs.length; i++) {
+            var t = validTabs[i];
+            var panel = document.getElementById('view-' + t);
+            var btn = document.getElementById('wtab-' + t);
+            var isActive = (t === tabName);
+            if (panel) {
+                panel.style.display = isActive ? 'block' : 'none';
+                panel.classList.toggle('hidden', !isActive);
+            }
+            if (btn) {
+                btn.classList.toggle('active', isActive);
+            }
+        }
+
+        try {
+            if (window.history && window.history.replaceState) {
+                var url = new URL(window.location.href);
+                if (tabName === 'practice') {
+                    url.searchParams.delete('tab');
+                } else {
+                    url.searchParams.set('tab', tabName);
+                }
+                window.history.replaceState({}, '', url.toString());
+            }
+        } catch (e) {}
+
+        if (shouldScroll) {
+            var anchor = document.getElementById('workspace-nav');
+            if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
     function openModal() {
         document.getElementById("contactModal").style.display = "flex";
     }
@@ -420,6 +565,12 @@
             modal.style.display = "none";
         }
     }
+
+    window.addEventListener('DOMContentLoaded', function() {
+        var params = new URLSearchParams(window.location.search);
+        var initialTab = params.get('tab') || 'practice';
+        switchWorkspaceTab(initialTab, false);
+    });
     </script>
 </body>
 </html>
