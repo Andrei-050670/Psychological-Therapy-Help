@@ -4,444 +4,462 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Инесса Симакина | Ассоциация практической психологии и гипнотерапии</title>
-    <link rel="stylesheet" href="./style.css?v=4">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* Рамки у методик и курсов кинотерапии появляются строго при наведении */
-        .methods-grid .method-card,
-        .materials-grid .material-card {
-            border: 1px solid rgba(212, 175, 55, 0.15) !important;
-            transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
-        }
-        .methods-grid .method-card:hover,
-        .materials-grid .material-card:hover {
-            border-color: #d4af37 !important;
-            transform: translateY(-5px);
-        }
-    </style>
+    <link rel="stylesheet" href="./style.css?v=5">
 </head>
 <body>
     <!-- NAVBAR -->
     <header class="navbar">
         <div class="container nav-container">
-            <a href="#" class="brand-logo-container">
+            <a href="#" onclick="switchInessaTab('requests', true); return false;" class="brand-logo-container">
                 <div class="brand-text-block">
                     <span class="brand-title">Ассоциация практической психологии</span>
                     <span class="brand-motto">Кабинет гипнотерапии Инессы Симакиной</span>
                 </div>
             </a>
             <nav class="nav-menu">
-                <a href="index.html#about" class="nav-link">О специалисте</a>
-                <a href="index.html#methods" class="nav-link">Методики</a>
-                <a href="index.html#requests" class="nav-link">Запросы</a>
-                <a href="index.html#books" class="nav-link">Книги</a>
+                <a href="?tab=requests" onclick="switchInessaTab('requests', true); return false;" class="nav-link">Запросы и Курсы</a>
+                <a href="?tab=methods" onclick="switchInessaTab('methods', true); return false;" class="nav-link">Методики и Книги</a>
+                <a href="?tab=video" onclick="switchInessaTab('video', true); return false;" class="nav-link">Гипнотерапия и Видео</a>
+                <a href="?tab=about" onclick="switchInessaTab('about', true); return false;" class="nav-link">О специалисте</a>
                 <a href="reviews.html" class="nav-link">Отзывы</a>
                 <a href="articles.html" class="nav-link">Статьи</a>
-                <a href="media.html" class="nav-link">Видео</a>
-                <a href="index_en.html" class="nav-link" style="color: #c5a059; font-weight: 700;">EN</a>
-                <button onclick="openModal()" class="btn btn-primary">Записаться</button>
+                <a href="index_en.html" class="nav-link" style="color: #e5be6b; font-weight: 700;">EN</a>
+                <button type="button" onclick="openModal()" class="btn btn-primary">Записаться</button>
             </nav>
         </div>
     </header>
 
-   <!-- COMPACT HERO + ANNOUNCEMENTS BESIDE PHOTO -->
-    <section class="hero" style="padding: 95px 0 55px;">
-        <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; align-items: start;">
-            <!-- Left column: shorter intro + 2 announcements -->
-            <div style="display: flex; flex-direction: column; gap: 20px;">
-                <div style="background: rgba(18, 53, 65, 0.45); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 12px; padding: 22px;">
-                    <span class="badge" style="font-size: 0.72rem; letter-spacing: 0.08em;">ГЛУБИННАЯ ПСИХОТЕРАПИЯ &amp; ГИПНОЗ</span>
-                    <h1 style="font-size: clamp(1.45rem, 2.3vw, 1.95rem); line-height: 1.25; margin: 10px 0 8px;">
-                        Найти верный ориентир, когда корабль сознания попал в шторм
-                    </h1>
-                    <p style="font-size: 0.92rem; line-height: 1.55; color: #cbd5e1; margin: 0 0 14px;">
-                        Классическая психотерапия, эриксоновский гипноз, КПТ и редкие международные техники для внутренней опоры и ясности.
-                    </p>
-                    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;">
-                        <button onclick="openModal()" class="btn btn-primary" style="padding: 9px 16px; font-size: 0.88rem;">Записаться</button>
-                        <a href="#methods" class="btn btn-secondary" style="padding: 9px 16px; font-size: 0.88rem;">Методики</a>
-                    </div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.82rem; color: #94a3b8; border-top: 1px solid rgba(212, 175, 55, 0.15); padding-top: 10px;">
-                        <span><strong style="color: #f4e2bb;">26+ лет</strong> опыта</span>
-                        <span><strong style="color: #f4e2bb;">4600+</strong> часов</span>
-                        <span><strong style="color: #f4e2bb;">ВЕИП</strong></span>
-                    </div>
+    <!-- COMPACT HERO -->
+    <section class="hero">
+        <div class="container">
+            <div>
+                <span class="badge">ГЛУБИННАЯ ПСИХОТЕРАПИЯ &amp; ГИПНОЗ</span>
+                <h1>Найти верный ориентир, когда корабль сознания попал в шторм</h1>
+                <p>
+                    Классическая психотерапия, эриксоновский гипноз, КПТ и редкие международные техники для внутренней опоры, ясности и выхода из кризисов.
+                </p>
+                <div class="hero-actions">
+                    <button type="button" onclick="openModal()" class="btn btn-primary">Записаться на сессию</button>
+                    <button type="button" onclick="switchInessaTab('video', true)" class="btn btn-secondary">Смотреть гипнотерапию ▶</button>
                 </div>
-
-                <!-- Announcement 1: New Year Subscription 2027 -->
-                <div style="background: #123540; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 20px;">
-                    <div style="color: #c5a059; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;">
-                        НОВОГОДНИЙ АБОНЕМЕНТ • 2027
+                <div class="hero-meta-grid">
+                    <div class="meta-item">
+                        <h4>26+ лет</h4>
+                        <p>в психологии</p>
                     </div>
-                    <h2 style="color: #f4e2bb; font-size: 1.12rem; line-height: 1.35; margin: 6px 0 8px;">
-                        Праздники пройдут, а бережная опора на себя останется с вами на весь 2027 год
-                    </h2>
-                    <p style="color: #d1dcdb; font-size: 0.86rem; line-height: 1.5; margin: 0 0 10px;">
-                        Индивидуальная работа с опорой на классическую психотерапию и бережные методы гипноза — чтобы отпустить усталость, снизить напряжение и найти ресурсы там, где логика бессильна.
-                    </p>
-                    <div style="color: #f4e2bb; font-size: 0.86rem; font-weight: 600; margin-bottom: 10px;">
-                        10 сессий — 25 000 ₽ <span style="color: #94a3b8; font-weight: 400;">(вместо 29 000 ₽ по 2 900 ₽; выгода 4 000 ₽)</span>
+                    <div class="meta-item">
+                        <h4>4600+</h4>
+                        <p>часов консультаций</p>
                     </div>
-                    <details style="margin-bottom: 12px; font-size: 0.83rem; color: #cbd5e1;">
-                        <summary style="color: #c5a059; cursor: pointer; font-weight: 600;">Подробнее и подарочный формат</summary>
-                        <p style="margin: 8px 0 0; line-height: 1.5;">
-                            Количество праздничных абонементов ограничено. Можно оформить для себя или в подарок близкому человеку для ясности мыслей, внутренней тишины и мягкого входа в новый цикл.
-                        </p>
-                    </details>
-                    <button onclick="openModal()" class="btn btn-primary" style="width: 100%; padding: 9px 14px; font-size: 0.88rem;">
-                        Забронировать абонемент
-                    </button>
-                </div>
-
-                <!-- Announcement 2: Therapeutic Trance Course -->
-                <div style="background: #123540; border: 1px solid rgba(212, 175, 55, 0.35); border-radius: 12px; padding: 20px;">
-                    <div style="color: #c5a059; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;">
-                        КУРС ДЛЯ СПЕЦИАЛИСТОВ
+                    <div class="meta-item">
+                        <h4>ВЕИП</h4>
+                        <p>научная школа</p>
                     </div>
-                    <h2 style="color: #f4e2bb; font-size: 1.12rem; line-height: 1.35; margin: 6px 0 8px;">
-                        «Искусство терапевтического транса: гипноз, внимание, осознанность»
-                    </h2>
-                    <p style="color: #d1dcdb; font-size: 0.86rem; line-height: 1.5; margin: 0 0 8px;">
-                        Курс Ассоциации практической психологии Инессы Симакиной (психолог, гипнотерапевт, профайлер, редактор ВЕИП) для психологов и специалистов помогающих профессий.
-                    </p>
-                    <div style="color: #e2e8f0; font-size: 0.84rem; line-height: 1.45; margin-bottom: 10px;">
-                        <strong>График:</strong> по средам 1 раз в 2 недели, 19:00–21:00 (10 занятий)<br>
-                        <strong>Стоимость:</strong> 1 900 ₽ / занятие или 15 000 ₽ весь курс
-                    </div>
-                    <details style="margin-bottom: 12px; font-size: 0.82rem; color: #cbd5e1;">
-                        <summary style="color: #c5a059; cursor: pointer; font-weight: 600;">Программа (10 занятий) и сертификат</summary>
-                        <ol style="margin: 8px 0 6px; padding-left: 18px; line-height: 1.5;">
-                            <li>История гипноза</li>
-                            <li>Методы подстройки и погружения в гипноз</li>
-                            <li>Гипнотические сценарии</li>
-                            <li>Гипноз как способ активации вытесненных воспоминаний</li>
-                            <li>Гипноз для работы с психосоматикой</li>
-                            <li>Гипноз для работы с зависимостями</li>
-                            <li>Африканский трехсессионный гипноз</li>
-                            <li>Французские методы направленной визуализации</li>
-                            <li>Китайские методы психотерапии образной коммуникации</li>
-                            <li>Постгипнотическая индукция и самогипноз</li>
-                        </ol>
-                        <p style="margin: 0; color: #94a3b8;">После экзамена — сертификат и возможность вступления в «Ассоциацию практической психологии».</p>
-                    </details>
-                    <button onclick="openModal()" class="btn btn-primary" style="width: 100%; padding: 9px 14px; font-size: 0.88rem;">
-                        Записаться на курс
-                    </button>
                 </div>
             </div>
-
-            <!-- Right column: photo card -->
-            <div class="hero-profile-card" style="position: sticky; top: 90px;">
+            <div class="hero-profile-card">
                 <img src="profile.jpg" alt="Инесса Симакина" class="hero-profile-img">
-                <h3 style="color:#ffffff; font-size:1.2rem;">Инесса Симакина</h3>
-                <p style="color:#c5a059; font-size:0.88rem; margin-top:4px;">Психолог, Гипнотерапевт, Супервизор, Автор книг</p>
+                <h3 style="color:#ffffff; font-size:1.15rem;">Инесса Симакина</h3>
+                <p style="color:#e5be6b; font-size:0.85rem; margin:4px 0 0;">Психолог, Гипнотерапевт, Супервизор, Автор книг</p>
             </div>
         </div>
     </section>
 
-    <!-- THOUGHTS / REQUESTS -->
-    <section id="requests" class="thoughts-section">
+    <!-- 4 PARALLEL WORKSPACE TABS -->
+    <div id="workspace-nav" class="workspace-nav-bar">
         <div class="container">
-            <span class="sub-heading text-center">ЗНАКОМЫЕ МЫСЛИ?</span>
-            <h2 class="section-title text-center">С какими запросами к нам обращаются</h2>
-            <p class="section-desc text-center">Если вы узнаете себя хотя бы в одном из этих утверждений — вы можете получить бережную профессиональную помощь.</p>
-            
-            <div class="thoughts-grid">
-                <div class="thought-card">«У нас с мужем частые ссоры, пропало влечение друг к другу...»</div>
-                <div class="thought-card">«Я не справляюсь со своими эмоциями и постоянно чувствую тревогу.»</div>
-                <div class="thought-card">«Мне страшно ездить в метро и появляться в людных местах.»</div>
-                <div class="thought-card">«Я чувствую эмоциональное выгорание и не знаю, куда двигаться дальше.»</div>
-                <div class="thought-card">«Я не уверена в себе, мне трудно обозначить личные границы.»</div>
-                <div class="thought-card">«Ребенок обманывает, проявляет агрессию или закрывается от меня.»</div>
+            <div class="workspace-tabs">
+                <button type="button" id="wtab-requests" class="wtab-btn active" onclick="switchInessaTab('requests', false)">
+                    Запросы и Анонсы 2027
+                </button>
+                <button type="button" id="wtab-methods" class="wtab-btn" onclick="switchInessaTab('methods', false)">
+                    Методики и Книги
+                </button>
+                <button type="button" id="wtab-video" class="wtab-btn" onclick="switchInessaTab('video', false)">
+                    Гипнотерапия и Видео
+                </button>
+                <button type="button" id="wtab-about" class="wtab-btn" onclick="switchInessaTab('about', false)">
+                    О специалисте и Отзывы
+                </button>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- ABOUT SECTION -->
-    <section id="about" class="about-section">
-        <div class="container">
-            <div class="about-grid">
-                <div>
-                    <span class="sub-heading">ОБРАЗОВАНИЕ И ОПЫТ</span>
-                    <h2>Симакина Инесса Владимировна</h2>
-                    <p style="color:#94a3b8; margin-top:15px;">
-                        Психолог, гипнотерапевт, профилер, редактор научных курсов и сборников Восточно-Европейского Института Психоанализа (ВЕИП). Организатор и эксперт международных психологических конференций.
-                    </p>
-                    <ul class="about-text-list">
-                        <li>Восточно-Европейский Институт Психоанализа (Психологическое консультирование)</li>
-                        <li>Лучшие методики Эриксоновского гипноза для жизни и здоровья</li>
-                        <li>Интегративная психотерапия неврозов, тревоги и панических атак</li>
-                        <li>Краткосрочная психотерапия сексуальных дисфункций и психосоматики</li>
-                        <li>Более 450 часов личной терапии, супервизий и интервизий</li>
-                        <li>Работа на русском и английском языках (Multicultural Sensitivities)</li>
-                    </ul>
+    <main>
+    <!-- =================================================================== -->
+    <!-- TAB 1: ЗАПРОСЫ И АНОНСЫ (?tab=requests)                             -->
+    <!-- =================================================================== -->
+    <div id="view-requests" class="workspace-view">
+        <section class="view-block">
+            <div class="container">
+                <span class="sub-heading text-center">АКТУАЛЬНЫЕ ПРОГРАММЫ</span>
+                <h2 class="section-title text-center">Специальные форматы 2027</h2>
+
+                <div class="promo-grid">
+                    <!-- Announcement 1 -->
+                    <div class="promo-card">
+                        <div>
+                            <div style="color: #e5be6b; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;">НОВОГОДНИЙ АБОНЕМЕНТ • 2027</div>
+                            <h3 style="color: #f4e2bb; font-size: 1.15rem; line-height: 1.35; margin: 8px 0;">
+                                Праздники пройдут, а бережная опора на себя останется с вами на весь 2027 год
+                            </h3>
+                            <p style="color: #d1dcdb; font-size: 0.88rem; margin-bottom: 10px;">
+                                Индивидуальная работа с опорой на классическую психотерапию и бережные методы гипноза — чтобы отпустить усталость, снизить напряжение и найти ресурсы там, где логика бессильна.
+                            </p>
+                            <div style="color: #f4e2bb; font-size: 0.88rem; font-weight: 600; margin-bottom: 10px;">
+                                10 сессий — 25 000 ₽ <span style="color: #94a3b8; font-weight: 400;">(вместо 29 000 ₽; выгода 4 000 ₽)</span>
+                            </div>
+                            <details style="margin-bottom: 14px; font-size: 0.84rem; color: #cbd5e1;">
+                                <summary style="color: #e5be6b; cursor: pointer; font-weight: 600;">Подробнее и подарочный формат</summary>
+                                <p style="margin-top: 8px; line-height: 1.5;">
+                                    Количество праздничных абонементов ограничено. Можно оформить для себя или в подарок близкому человеку для ясности мыслей, внутренней тишины и мягкого входа в новый цикл.
+                                </p>
+                            </details>
+                        </div>
+                        <button type="button" onclick="openModal()" class="btn btn-primary btn-block">Забронировать абонемент</button>
+                    </div>
+
+                    <!-- Announcement 2 -->
+                    <div class="promo-card">
+                        <div>
+                            <div style="color: #e5be6b; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em;">КУРС ДЛЯ СПЕЦИАЛИСТОВ</div>
+                            <h3 style="color: #f4e2bb; font-size: 1.15rem; line-height: 1.35; margin: 8px 0;">
+                                «Искусство терапевтического транса: гипноз, внимание, осознанность»
+                            </h3>
+                            <p style="color: #d1dcdb; font-size: 0.88rem; margin-bottom: 8px;">
+                                Курс Ассоциации практической психологии Инессы Симакиной для психологов и специалистов помогающих профессий.
+                            </p>
+                            <div style="color: #e2e8f0; font-size: 0.85rem; line-height: 1.5; margin-bottom: 10px;">
+                                <strong>График:</strong> по средам 1 раз в 2 недели, 19:00–21:00 (10 занятий)<br>
+                                <strong>Стоимость:</strong> 1 900 ₽ / занятие или 15 000 ₽ весь курс
+                            </div>
+                            <details style="margin-bottom: 14px; font-size: 0.83rem; color: #cbd5e1;">
+                                <summary style="color: #e5be6b; cursor: pointer; font-weight: 600;">Программа (10 занятий) и сертификат</summary>
+                                <ol style="margin: 8px 0 6px; padding-left: 18px; line-height: 1.45;">
+                                    <li>История гипноза</li>
+                                    <li>Методы подстройки и погружения в гипноз</li>
+                                    <li>Гипнотические сценарии</li>
+                                    <li>Гипноз как способ активации вытесненных воспоминаний</li>
+                                    <li>Гипноз для работы с психосоматикой</li>
+                                    <li>Гипноз для работы с зависимостями</li>
+                                    <li>Африканский трехсессионный гипноз</li>
+                                    <li>Французские методы направленной визуализации</li>
+                                    <li>Китайские методы психотерапии образной коммуникации</li>
+                                    <li>Постгипнотическая индукция и самогипноз</li>
+                                </ol>
+                                <p style="margin: 0; color: #94a3b8;">После экзамена — сертификат и возможность вступления в «Ассоциацию практической психологии».</p>
+                            </details>
+                        </div>
+                        <button type="button" onclick="openModal()" class="btn btn-primary btn-block">Записаться на курс</button>
+                    </div>
                 </div>
-                <div>
-                    <div style="background-color:#162232; padding:30px; border-radius:12px; border:1px solid #1e293b;">
-                        <h3 style="color:#c5a059; margin-bottom:15px;">Авторские программы & Проекты</h3>
-                        <p style="color:#94a3b8; font-size:0.92rem; line-height:1.6;">
-                            • Тренинг «Развитие коммуникативных навыков и уверенности»<br>
-                            • Курс «Теория обмана: профайлинг на 5+»<br>
-                            • Программа «Выбор партнера и гармоничные отношения»<br>
-                            • Проект «Онлайн-театр эмоций» & Киноклуб<br>
-                            • Группы поддержки и супервизии для начинающих специалистов
+
+                <span class="sub-heading text-center">ЗНАКОМЫЕ МЫСЛИ?</span>
+                <h2 class="section-title text-center">С какими запросами к нам обращаются</h2>
+                <p class="section-desc text-center">Если вы узнаете себя хотя бы в одном из этих утверждений — вы можете получить бережную профессиональную помощь.</p>
+
+                <div class="thoughts-grid">
+                    <div class="thought-card">«У нас с мужем частые ссоры, пропало влечение друг к другу...»</div>
+                    <div class="thought-card">«Я не справляюсь со своими эмоциями и постоянно чувствую тревогу.»</div>
+                    <div class="thought-card">«Мне страшно ездить в метро и появляться в людных местах.»</div>
+                    <div class="thought-card">«Я чувствую эмоциональное выгорание и не знаю, куда двигаться дальше.»</div>
+                    <div class="thought-card">«Я не уверена в себе, мне трудно обозначить личные границы.»</div>
+                    <div class="thought-card">«Ребенок обманывает, проявляет агрессию или закрывается от меня.»</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: МЕТОДИКИ И КНИГИ (?tab=methods)                              -->
+    <!-- =================================================================== -->
+    <div id="view-methods" class="workspace-view hidden" style="display:none;">
+        <section class="view-block alt-bg">
+            <div class="container">
+                <span class="sub-heading text-center">ЭФФЕКТИВНЫЕ ИНСТРУМЕНТЫ</span>
+                <h2 class="section-title text-center">Психотерапевтические методики</h2>
+                <p class="section-desc text-center">Сочетание традиционного психоанализа, КПТ и редких международных трансовых практик.</p>
+                <div class="methods-grid">
+                    <div class="method-card">
+                        <div>
+                            <span style="color:#e5be6b; font-size:0.75rem; font-weight:700;">МЕЖДУНАРОДНАЯ ПРАКТИКА (ЮАР)</span>
+                            <h3 style="margin-top:5px;">Африканская гипнотерапия</h3>
+                            <p>Уникальный 3-сессионный курс трансовой терапии. Позволяет проработать глубинную психосоматику, страхи, зажимы и раскрыть внутренний потенциал («пробудить внутреннего льва»).</p>
+                        </div>
+                    </div>
+                    <div class="method-card">
+                        <div>
+                            <span style="color:#e5be6b; font-size:0.75rem; font-weight:700;">ВОСТОЧНАЯ МЕТОДИКА (КИТАЙ)</span>
+                            <h3 style="margin-top:5px;">Образная коммуникация (ICP)</h3>
+                            <p>Психотерапия на основе восточной философии, буддизма и даосизма (автор Чжу Цзяньцзюн). Мягкая работа с бессознательным через символы и образы.</p>
+                        </div>
+                    </div>
+                    <div class="method-card">
+                        <div>
+                            <h3>Когнитивно-поведенческая терапия (КПТ)</h3>
+                            <p>Работа с паническими атаками, депрессией, катастрофизацией и негативными установками с доказанной эффективностью.</p>
+                        </div>
+                    </div>
+                    <div class="method-card">
+                        <div>
+                            <h3>Эриксоновский гипноз &amp; ЭОТ</h3>
+                            <p>Мягкие трансовые состояния для работы с психосоматическими проявлениями, застарелыми травмами и сбоями обмена веществ.</p>
+                        </div>
+                    </div>
+                    <div class="method-card">
+                        <div>
+                            <h3>Семейная терапия &amp; Сексология</h3>
+                            <p>Преодоление кризисов 3, 7, 10 лет брака, проработка измен, восстановление влечения и гармоничной коммуникации в паре.</p>
+                        </div>
+                    </div>
+                    <div class="method-card">
+                        <div>
+                            <h3>Кинотерапия &amp; Арт-терапия</h3>
+                            <p>Терапия через анализ художественных образов, кинофильмов и символов для проработки вытесненных эмоций.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="view-block">
+            <div class="container">
+                <span class="sub-heading text-center">ПУБЛИКАЦИИ</span>
+                <h2 class="section-title text-center">Авторские книги Инессы Симакиной</h2>
+                <div class="books-grid">
+                    <div class="book-card">
+                        <h3>«Любовь — это выбор»</h3>
+                        <p>Книга о психологии гармоничных отношений, осознанном выборе партнера и выходе из сценариев созависимости.</p>
+                        <a href="https://www.litres.ru/71501662/" target="_blank" class="btn btn-secondary btn-block">Читать на ЛитРес &rarr;</a>
+                    </div>
+                    <div class="book-card">
+                        <h3>«Теория и практика обмана»</h3>
+                        <p>Практическое руководство по профайлингу, распознаванию вербальных и невербальных манипуляций в бизнесе и жизни.</p>
+                        <a href="https://www.litres.ru/book/inessa-simakina/teoriya-i-praktika-obmana-profayling-na-pyat-s-plusom-72194455/" target="_blank" class="btn btn-secondary btn-block">Купить на ЛитРес &rarr;</a>
+                    </div>
+                    <div class="book-card">
+                        <h3>«Кинотерапия»</h3>
+                        <p>Лечение психических расстройств, тревоги и неврозов через глубокий анализ мирового кинематографа.</p>
+                        <a href="https://www.litres.ru/73977451/" target="_blank" class="btn btn-secondary btn-block">Купить на ЛитРес &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: ГИПНОТЕРАПИЯ, ВИДЕО И КИНОТЕРАПИЯ (?tab=video)              -->
+    <!-- =================================================================== -->
+    <div id="view-video" class="workspace-view hidden" style="display:none;">
+        <!-- НОВЫЙ РАЗДЕЛ ГИПНОТЕРАПИЯ -->
+        <section id="hypnotherapy-videos" class="view-block alt-bg">
+            <div class="container">
+                <span class="sub-heading text-center">СПЕЦИАЛЬНЫЙ РАЗДЕЛ</span>
+                <h2 class="section-title text-center">Гипнотерапия</h2>
+                <p class="section-desc text-center">Записи открытых встреч и практических сессий по бережному трансу, психосоматике и самогипнозу.</p>
+
+                <div class="reviews-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    <div class="review-card-full">
+                        <div>
+                            <span style="color: #e5be6b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block;">Гипнотерапия • Выпуск 1</span>
+                            <h3 style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0 0; line-height: 1.35;">Психосоматика, бережный транс и самогипноз</h3>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <a href="https://vkvideo.ru/video-170488771_456239059" target="_blank" class="btn btn-secondary btn-block">Смотреть видео ▶</a>
+                        </div>
+                    </div>
+
+                    <div class="review-card-full">
+                        <div>
+                            <span style="color: #e5be6b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block;">Гипнотерапия • Выпуск 2</span>
+                            <h3 style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0 0; line-height: 1.35;">Практическая сессия по гипнотерапии (ч. 2)</h3>
+                        </div>
+                        <div style="margin-top: 20px;">
+                            <a href="https://vkvideo.ru/video-170488771_456239060?pl=-170488771_10" target="_blank" class="btn btn-secondary btn-block">Смотреть видео ▶</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ОТКРЫТЫЕ ВСТРЕЧИ -->
+        <section class="view-block">
+            <div class="container">
+                <span class="sub-heading text-center">ВИДЕОАРХИВ &amp; ВЕБИНАРЫ</span>
+                <h2 class="section-title text-center">Открытые онлайн-встречи</h2>
+
+                <div class="videos-preview-grid">
+                    <div class="review-card-full">
+                        <div>
+                            <span style="color: #e5be6b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block;">Гипнотерапия</span>
+                            <h3 style="font-size: 1.08rem; color: #f4e2bb; margin: 10px 0 0; line-height: 1.35;">Психосоматика, бережный транс и самогипноз</h3>
+                        </div>
+                        <div style="margin-top: 18px;">
+                            <a href="https://vkvideo.ru/video-170488771_456239059" target="_blank" class="btn btn-secondary btn-block">Смотреть видео ▶</a>
+                        </div>
+                    </div>
+                    <div class="review-card-full">
+                        <div>
+                            <span style="color: #e5be6b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block;">Родительская гостиная</span>
+                            <h3 style="font-size: 1.08rem; color: #f4e2bb; margin: 10px 0 0; line-height: 1.35;">Манипуляции и страхи</h3>
+                        </div>
+                        <div style="margin-top: 18px;">
+                            <a href="https://vkvideo.ru/video-170488771_456239041?t=10m31s" target="_blank" class="btn btn-secondary btn-block">Смотреть видео ▶</a>
+                        </div>
+                    </div>
+                    <div class="review-card-full">
+                        <div>
+                            <span style="color: #e5be6b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block;">Осознанные отношения</span>
+                            <h3 style="font-size: 1.08rem; color: #f4e2bb; margin: 10px 0 0; line-height: 1.35;">Сепарация</h3>
+                        </div>
+                        <div style="margin-top: 18px;">
+                            <a href="https://vkvideo.ru/video-170488771_456239042?pl=5696666_55002254" target="_blank" class="btn btn-secondary btn-block">Смотреть видео ▶</a>
+                        </div>
+                    </div>
+                    <div class="review-card-full">
+                        <div>
+                            <span style="color: #e5be6b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block;">Осознанные отношения</span>
+                            <h3 style="font-size: 1.08rem; color: #f4e2bb; margin: 10px 0 0; line-height: 1.35;">Ловушки ревности</h3>
+                        </div>
+                        <div style="margin-top: 18px;">
+                            <a href="https://vkvideo.ru/video-170488771_456239044?pl=5696666_55002254&t=15s" target="_blank" class="btn btn-secondary btn-block">Смотреть видео ▶</a>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="media.html" class="btn btn-primary">Смотреть все видео и вебинары &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- КИНОТЕРАПИЯ И АУДИОТРАНС -->
+        <section class="view-block alt-bg">
+            <div class="container" style="max-width: 1040px;">
+                <h2 class="section-title text-center" style="color: #e5be6b;">Курс: Кинотерапия</h2>
+                <div class="materials-grid">
+                    <a href="https://cloud.mail.ru/public/1sjP/q3kdqzXkN" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">«Дааааали!»</div></a>
+                    <a href="https://cloud.mail.ru/public/g6g2/oeYmKcyPz" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">Выбор партнера</div></a>
+                    <a href="https://cloud.mail.ru/public/MkZh/5AAN9PC7f" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">День недели</div></a>
+                    <a href="https://cloud.mail.ru/public/tXfg/sHbERKmJL" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">Еретик</div></a>
+                    <a href="https://cloud.mail.ru/public/ecLf/yCpJe7CW6" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">ПТСР</div></a>
+                    <a href="https://cloud.mail.ru/public/zSPn/N2z9Vxy7k" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">Кинотерапия семьи и пары</div></a>
+                    <a href="https://cloud.mail.ru/public/v4Cy/yY6pRU2dn" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">Кинотерапия созависимости</div></a>
+                    <a href="https://cloud.mail.ru/public/WH6J/inzpWiMA2" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">Кинотерапия тревожных расстройств</div></a>
+                    <a href="https://cloud.mail.ru/public/WrM8/s9JtkmPbX" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">Мегалополис</div></a>
+                    <a href="https://cloud.mail.ru/public/BkTd/DHNNY2S1x" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">Нарциссизм</div></a>
+                    <a href="https://cloud.mail.ru/public/Zpqv/Fdnv8ZUeu" target="_blank" class="material-card"><div style="font-size:0.75rem; color:#e5be6b; font-weight:700;">ВИДЕО</div><div style="font-size:1.02rem; font-weight:600;">Семейные кризисы и как их преодолеть</div></a>
+                </div>
+
+                <div style="margin-top: 28px; background: #123540; border: 1px solid rgba(229, 190, 107, 0.35); padding: 24px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;">
+                    <div>
+                        <div style="font-size: 0.75rem; color: #e5be6b; font-weight: 700; margin-bottom: 4px;">АУДИОТРАНС</div>
+                        <div style="font-size: 1.1rem; font-weight: 600; color: #fff;">Транс на похудение (trans_na_pokhudenie.mp3)</div>
+                    </div>
+                    <a href="https://cloud.mail.ru/public/ZTKL/zfpAcxp73" target="_blank" class="btn btn-primary">Слушать / Скачать</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: О СПЕЦИАЛИСТЕ, ОТЗЫВЫ И СТАТЬИ (?tab=about)                  -->
+    <!-- =================================================================== -->
+    <div id="view-about" class="workspace-view hidden" style="display:none;">
+        <section class="view-block">
+            <div class="container">
+                <div class="about-grid">
+                    <div>
+                        <span class="sub-heading">ОБРАЗОВАНИЕ И ОПЫТ</span>
+                        <h2>Симакина Инесса Владимировна</h2>
+                        <p style="color:#afd6e1; margin-top:14px;">
+                            Психолог, гипнотерапевт, профилер, редактор научных курсов и сборников Восточно-Европейского Института Психоанализа (ВЕИП). Организатор и эксперт международных психологических конференций.
                         </p>
+                        <ul class="about-text-list">
+                            <li>Восточно-Европейский Институт Психоанализа (Психологическое консультирование)</li>
+                            <li>Лучшие методики Эриксоновского гипноза для жизни и здоровья</li>
+                            <li>Интегративная психотерапия неврозов, тревоги и панических атак</li>
+                            <li>Краткосрочная психотерапия сексуальных дисфункций и психосоматики</li>
+                            <li>Более 450 часов личной терапии, супервизий и интервизий</li>
+                            <li>Работа на русском и английском языках (Multicultural Sensitivities)</li>
+                        </ul>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- METHODS & EXCLUSIVES -->
-    <section id="methods" class="methods-section">
-        <div class="container">
-            <span class="sub-heading text-center">ЭФФЕКТИВНЫЕ ИНСТРУМЕНТЫ</span>
-            <h2 class="section-title text-center">Психотерапевтические методики</h2>
-            <p class="section-desc text-center">Сочетание традиционного психоанализа, КПТ и редких международных трансовых практик.</p>
-            <div class="methods-grid">
-                <div class="method-card">
-                    <span style="color:#c5a059; font-size:0.75rem; font-weight:700;">МЕЖДУНАРОДНАЯ ПРАКТИКА (ЮАР)</span>
-                    <h3 style="margin-top:5px;">Африканская гипнотерапия</h3>
-                    <p>Уникальный 3-сессионный курс трансовой терапии. Позволяет проработать глубинную психосоматику, страхи, зажимы и раскрыть внутренний потенциал («пробудить внутреннего льва»).</p>
-                </div>
-                <div class="method-card">
-                    <span style="color:#c5a059; font-size:0.75rem; font-weight:700;">ВОСТОЧНАЯ МЕТОДИКА (КИТАЙ)</span>
-                    <h3 style="margin-top:5px;">Образная коммуникация (ICP)</h3>
-                    <p>Психотерапия на основе восточной философии, буддизма и даосизма (автор Чжу Цзяньцзюн). Мягкая работа с бессознательным через символы и образы.</p>
-                </div>
-                <div class="method-card">
-                    <h3>Когнитивно-поведенческая терапия (КПТ)</h3>
-                    <p>Работа с паническими атаками, депрессией, катастрофизацией и негативными установками с доказанной эффективностью.</p>
-                </div>
-                <div class="method-card">
-                    <h3>Эриксоновский гипноз & ЭОТ</h3>
-                    <p>Мягкие трансовые состояния для работы с психосоматическими проявлениями, застарелыми травмами и сбоями обмена веществ.</p>
-                </div>
-                <div class="method-card">
-                    <h3>Семейная терапия & Сексология</h3>
-                    <p>Преодоление кризисов 3, 7, 10 лет брака, проработка измен, восстановление влечения и гармоничной коммуникации в паре.</p>
-                </div>
-                <div class="method-card">
-                    <h3>Кинотерапия & Арт-терапия</h3>
-                    <p>Терапия через анализ художественных образов, кинофильмов и символов для проработки вытесненных эмоций.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- BOOKS SECTION -->
-    <section id="books" class="books-section">
-        <div class="container">
-            <span class="sub-heading text-center">ПУБЛИКАЦИИ</span>
-            <h2 class="section-title text-center">Авторские книги Инессы Симакиной</h2>
-            
-            <div class="books-grid">
-                <div class="book-card">
-                    <h3>«Любовь — это выбор»</h3>
-                    <p>Книга о психологии гармоничных отношений, осознанном выборе партнера и выходе из сценариев созависимости.</p>
-                    <a href="https://www.litres.ru/71501662/" target="_blank" class="btn btn-secondary">Читать на ЛитРес &rarr;</a>
-                </div>
-                <div class="book-card">
-                    <h3>«Теория и практика обмана»</h3>
-                    <p>Практическое руководство по профайлингу, распознаванию вербальных и невербальных манипуляций в бизнесе и жизни.</p>
-                    <a href="https://www.litres.ru/book/inessa-simakina/teoriya-i-praktika-obmana-profayling-na-pyat-s-plusom-72194455/" target="_blank" class="btn btn-secondary">Купить на ЛитРес &rarr;</a>
-                </div>
-                <div class="book-card">
-                    <h3>«Кинотерапия»</h3>
-                    <p>Лечение психических расстройств, тревоги и неврозов через глубокий анализ мирового кинематографа.</p>
-                    <a href="https://www.litres.ru/73977451/" target="_blank" class="btn btn-secondary">Купить на ЛитРес &rarr;</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- REVIEWS SECTION -->
-    <section id="reviews" class="reviews-section">
-        <div class="container">
-            <span class="sub-heading text-center">ИСТОРИИ ТРАНСФОРМАЦИИ</span>
-            <h2 class="section-title text-center">Отзывы клиентов</h2>
-            
-            <div class="reviews-grid">
-                <div class="review-card">
-                    <p>«Инесса скорректировала психосоматические болезни, возникшие из-за психических травм. С помощью Эриксоновского гипноза медикаменты наконец начали работать так, как эндокринологи не смогли сделать 20 лет!»</p>
-                    <div class="review-author">— Андрей Черкасский</div>
-                </div>
-                <div class="review-card">
-                    <p>«Inessa is a great therapist. Her English is perfect, she has multicultural sensitivities. After each session I immediately felt better. I approached her for couple's therapy and she helped a lot.»</p>
-                    <div class="review-author">— Alexandra (Couple's Therapy)</div>
-                </div>
-                <div class="review-card">
-                    <p>«Буквально за несколько сессий разобрали проблему и нашли решения. У нашего брака началась вторая жизнь! Спасибо огромное за возвращенную гармонию.»</p>
-                    <div class="review-author">— Сергей</div>
-                </div>
-            </div>
-        </div>
-        <div style="text-align: center; margin-top: 40px;">
-            <a href="reviews.html" class="btn-primary" style="padding: 14px 32px; font-size: 1rem;">
-                Читать все отзывы клиентов (18) →
-            </a>
-        </div>
-    </section>
-
-    <!-- ARTICLES SECTION PREVIEW -->
-    <section id="articles" style="padding: 80px 0; background: rgba(10, 31, 38, 0.5);">
-        <div class="container">
-            <span class="sub-heading text-center">НАУЧНЫЕ И ПУБЛИЦИСТИЧЕСКИЕ МАТЕРИАЛЫ</span>
-            <h2 class="section-title text-center">Статьи и публикации</h2>
-            
-            <div class="reviews-grid" style="margin-top: 40px;">
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
                     <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">История гипноза</span>
-                        <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Гипноз, воля и самосознание в отечественной психологии XIX века</h3>
-                        <p class="review-text" style="font-size: 0.9rem; color: #d1dcdb; line-height: 1.6;">Исследование гипнотических внушений на самосознание и волю пациентов в трудах отечественных ученых и философов второй половины XIX века.</p>
-                    </div>
-                </div>
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Гипноанализ & память</span>
-                        <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Гипноз как способ активации вытесненных воспоминаний</h3>
-                        <p class="review-text" style="font-size: 0.9rem; color: #d1dcdb; line-height: 1.6;">Анализ механизмов работы памяти, техники регрессии и примеры успешной терапии травматического опыта из практики.</p>
-                    </div>
-                </div>
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Теория и практика</span>
-                        <h3 class="author-name" style="font-size: 1.15rem; color: #f4e2bb; margin: 10px 0;">Конвергенция гипноза и психоанализа</h3>
-                        <p class="review-text" style="font-size: 0.9rem; color: #d1dcdb; line-height: 1.6;">Синтез классического психоанализа и современных направлений гипнотерапии для работы с тревогой, депрессией и сопротивлением.</p>
+                        <div style="background-color:#163b47; padding:28px; border-radius:12px; border:1px solid rgba(229, 190, 107, 0.28);">
+                            <h3 style="color:#e5be6b; margin-bottom:14px;">Авторские программы &amp; Проекты</h3>
+                            <p style="color:#d2ecf3; font-size:0.93rem; line-height:1.7;">
+                                • Тренинг «Развитие коммуникативных навыков и уверенности»<br>
+                                • Курс «Теория обмана: профайлинг на 5+»<br>
+                                • Программа «Выбор партнера и гармоничные отношения»<br>
+                                • Проект «Онлайн-театр эмоций» &amp; Киноклуб<br>
+                                • Группы поддержки и супервизии для начинающих специалистов
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div style="text-align: center; margin-top: 40px;">
-                <a href="articles.html" class="btn-primary" style="padding: 14px 32px; font-size: 1rem;">
-                    Читать все статьи и публикации →
-                </a>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- VIDEO SECTION PREVIEW -->
-    <section id="videos-preview" style="padding: 80px 0; background: rgba(15, 45, 55, 0.4);">
-        <div class="container">
-            <span class="sub-heading text-center">ВИДЕОАРХИВ &amp; ВЕБИНАРЫ</span>
-            <h2 class="section-title text-center">Открытые онлайн-встречи</h2>
+        <section class="view-block alt-bg">
+            <div class="container">
+                <span class="sub-heading text-center">ИСТОРИИ ТРАНСФОРМАЦИИ</span>
+                <h2 class="section-title text-center">Отзывы клиентов</h2>
+                <div class="reviews-grid">
+                    <div class="review-card">
+                        <p>«Инесса скорректировала психосоматические болезни, возникшие из-за психических травм. С помощью Эриксоновского гипноза медикаменты наконец начали работать так, как эндокринологи не смогли сделать 20 лет!»</p>
+                        <div class="review-author">— Андрей Черкасский</div>
+                    </div>
+                    <div class="review-card">
+                        <p>«Inessa is a great therapist. Her English is perfect, she has multicultural sensitivities. After each session I immediately felt better. I approached her for couple's therapy and she helped a lot.»</p>
+                        <div class="review-author">— Alexandra (Couple's Therapy)</div>
+                    </div>
+                    <div class="review-card">
+                        <p>«Буквально за несколько сессий разобрали проблему и нашли решения. У нашего брака началась вторая жизнь! Спасибо огромное за возвращенную гармонию.»</p>
+                        <div class="review-author">— Сергей</div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="reviews.html" class="btn btn-primary">Читать все отзывы клиентов (18) &rarr;</a>
+                </div>
+            </div>
+        </section>
 
-            <div class="videos-preview-grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 40px; text-align: left;">
-                <!-- Video 1: Hypnotherapy -->
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block;">Гипнотерапия</span>
-                        <h3 class="author-name" style="font-size: 1.1rem; color: #f4e2bb; margin: 10px 0 0; line-height: 1.35;">Психосоматика, бережный транс и самогипноз</h3>
+        <section class="view-block">
+            <div class="container">
+                <span class="sub-heading text-center">НАУЧНЫЕ И ПУБЛИЦИСТИЧЕСКИЕ МАТЕРИАЛЫ</span>
+                <h2 class="section-title text-center">Статьи и публикации</h2>
+                <div class="reviews-grid">
+                    <div class="review-card-full">
+                        <div>
+                            <span style="color: #e5be6b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">История гипноза</span>
+                            <h3 style="font-size: 1.12rem; color: #f4e2bb; margin: 10px 0;">Гипноз, воля и самосознание в отечественной психологии XIX века</h3>
+                            <p style="font-size: 0.9rem; color: #d1dcdb;">Исследование гипнотических внушений на самосознание и волю пациентов в трудах отечественных ученых и философов второй половины XIX века.</p>
+                        </div>
                     </div>
-                    <div style="margin-top: 20px;">
-                        <a href="https://vkvideo.ru/video-170488771_456239059" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Смотреть видео ▶</a>
+                    <div class="review-card-full">
+                        <div>
+                            <span style="color: #e5be6b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Гипноанализ &amp; память</span>
+                            <h3 style="font-size: 1.12rem; color: #f4e2bb; margin: 10px 0;">Гипноз как способ активации вытесненных воспоминаний</h3>
+                            <p style="font-size: 0.9rem; color: #d1dcdb;">Анализ механизмов работы памяти, техники регрессии и примеры успешной терапии травматического опыта из практики.</p>
+                        </div>
                     </div>
-                </div>
-                <!-- Video 2 -->
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block;">Родительская гостиная</span>
-                        <h3 class="author-name" style="font-size: 1.1rem; color: #f4e2bb; margin: 10px 0 0; line-height: 1.35;">Манипуляции и страхи</h3>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <a href="https://vkvideo.ru/video-170488771_456239041?t=10m31s" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Смотреть видео ▶</a>
-                    </div>
-                </div>
-                <!-- Video 3 -->
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block;">Осознанные отношения</span>
-                        <h3 class="author-name" style="font-size: 1.1rem; color: #f4e2bb; margin: 10px 0 0; line-height: 1.35;">Сепарация</h3>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <a href="https://vkvideo.ru/video-170488771_456239042?pl=5696666_55002254" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Смотреть видео ▶</a>
+                    <div class="review-card-full">
+                        <div>
+                            <span style="color: #e5be6b; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">Теория и практика</span>
+                            <h3 style="font-size: 1.12rem; color: #f4e2bb; margin: 10px 0;">Конвергенция гипноза и психоанализа</h3>
+                            <p style="font-size: 0.9rem; color: #d1dcdb;">Синтез классического психоанализа и современных направлений гипнотерапии для работы с тревогой, депрессией и сопротивлением.</p>
+                        </div>
                     </div>
                 </div>
-                <!-- Video 4 -->
-                <div class="review-card-full" style="background: rgba(18, 53, 65, 0.6); border: 1px solid rgba(212, 175, 55, 0.15); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0;">
-                    <div>
-                        <span class="review-category" style="color: #d4af37; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; display: block;">Осознанные отношения</span>
-                        <h3 class="author-name" style="font-size: 1.1rem; color: #f4e2bb; margin: 10px 0 0; line-height: 1.35;">Ловушки ревности</h3>
-                    </div>
-                    <div style="margin-top: 20px;">
-                        <a href="https://vkvideo.ru/video-170488771_456239044?pl=5696666_55002254&t=15s" target="_blank" class="btn-secondary" style="display: block; text-align: center; padding: 10px; font-size: 0.9rem; text-decoration: none;">Смотреть видео ▶</a>
-                    </div>
+                <div style="text-align: center; margin-top: 30px;">
+                    <a href="articles.html" class="btn btn-primary">Читать все статьи и публикации &rarr;</a>
                 </div>
             </div>
-            <div style="text-align: center; margin-top: 40px;">
-                <a href="media.html" class="btn-primary" style="padding: 14px 32px; font-size: 1rem;">
-                    Смотреть все видео и вебинары →
-                </a>
-            </div>
-        </div>
-    </section>
-    <!-- COURSE: FILM THERAPY -->
-    <section class="materials-section" style="padding: 60px 0; background-color: #0b252d; color: #e2e8f0;">
-        <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
-            <h2 style="color: #C5A059; font-size: 2rem; margin-bottom: 25px; text-align: center;">Курс: Кинотерапия</h2>
-            <div class="materials-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
-                <a href="https://cloud.mail.ru/public/1sjP/q3kdqzXkN" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">«Дааааали!»</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/g6g2/oeYmKcyPz" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Выбор партнера</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/MkZh/5AAN9PC7f" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">День недели</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/tXfg/sHbERKmJL" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Еретик</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/ecLf/yCpJe7CW6" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">ПТСР</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/zSPn/N2z9Vxy7k" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Кинотерапия семьи и пары</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/v4Cy/yY6pRU2dn" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Кинотерапия созависимости</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/WH6J/inzpWiMA2" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Кинотерапия тревожных расстройств</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/WrM8/s9JtkmPbX" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Мегалополис</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/BkTd/DHNNY2S1x" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Нарциссизм</div>
-                </a>
-                <a href="https://cloud.mail.ru/public/Zpqv/Fdnv8ZUeu" target="_blank" class="material-card" style="background: #123540; padding: 20px; border-radius: 8px; text-decoration: none; color: #fff; display: block;">
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">ВИДЕО</div>
-                    <div style="font-size: 1.05rem; font-weight: 600;">Семейные кризисы и как их преодолеть</div>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <!-- AUDIO TRANCE -->
-    <section class="audio-section" style="padding: 20px 0 60px 0; background-color: #0b252d; color: #e2e8f0;">
-        <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 0 20px;">
-            <div style="background: #123540; border: 1px solid rgba(197, 160, 89, 0.3); padding: 25px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-                <div>
-                    <div style="font-size: 0.75rem; color: #C5A059; font-weight: 700; margin-bottom: 5px;">АУДИОТРАНС</div>
-                    <div style="font-size: 1.15rem; font-weight: 600; color: #fff;">Транс на похудение (trans_na_pokhudenie.mp3)</div>
-                </div>
-                <a href="https://cloud.mail.ru/public/ZTKL/zfpAcxp73" target="_blank" style="background-color: #C5A059; color: #0b252d; padding: 12px 24px; border-radius: 6px; font-weight: 600; text-decoration: none; display: inline-block;">Слушать / Скачать</a>
-            </div>
-        </div>
-    </section>
+        </section>
+    </div>
+    </main>
 
     <!-- FOOTER -->
     <footer>
@@ -455,12 +473,12 @@
         <div class="modal-content">
             <span class="modal-close-btn" onclick="closeModal()">&times;</span>
             <h3 style="color:#ffffff; text-align:center; margin-bottom:10px;">Записаться на консультацию</h3>
-            <p style="color:#94a3b8; text-align:center; font-size:0.9rem;">Свяжитесь с Инессой Владимировной напрямую, чтобы выбрать удобное время для видеосессии:</p>
-            <a href="https://t.me/Innessa_Simakina" target="_blank" class="btn btn-primary btn-block" style="margin-top:20px; text-align:center;">
+            <p style="color:#afd6e1; text-align:center; font-size:0.9rem;">Свяжитесь с Инессой Владимировной напрямую, чтобы выбрать удобное время для видеосессии:</p>
+            <a href="https://t.me/Innessa_Simakina" target="_blank" class="btn btn-primary btn-block" style="margin-top:18px;">
                 💬 Написать в Telegram
             </a>
-            <div style="margin-top:25px; border-top:1px solid #1e293b; padding-top:15px;">
-                <p style="color:#c5a059; font-size:0.8rem; text-align:center; font-weight:700;">ДРУГИЕ СПОСОБЫ СВЯЗИ</p>
+            <div style="margin-top:22px; border-top:1px solid #205362; padding-top:15px;">
+                <p style="color:#e5be6b; font-size:0.8rem; text-align:center; font-weight:700;">ДРУГИЕ СПОСОБЫ СВЯЗИ</p>
                 <ul class="direct-contacts-list">
                     <li>📱 <a href="https://wa.me/79219653622" target="_blank">WhatsApp Direct</a></li>
                     <li>📧 <a href="mailto:inessa@psychological-therapy.help">Отправить Email</a></li>
@@ -470,6 +488,42 @@
     </div>
 
     <script>
+    function switchInessaTab(tabName, shouldScroll) {
+        var validTabs = ['requests', 'methods', 'video', 'about'];
+        if (validTabs.indexOf(tabName) === -1) tabName = 'requests';
+
+        for (var i = 0; i < validTabs.length; i++) {
+            var t = validTabs[i];
+            var panel = document.getElementById('view-' + t);
+            var btn = document.getElementById('wtab-' + t);
+            var isActive = (t === tabName);
+            if (panel) {
+                panel.style.display = isActive ? 'block' : 'none';
+                panel.classList.toggle('hidden', !isActive);
+            }
+            if (btn) {
+                btn.classList.toggle('active', isActive);
+            }
+        }
+
+        try {
+            if (window.history && window.history.replaceState) {
+                var url = new URL(window.location.href);
+                if (tabName === 'requests') {
+                    url.searchParams.delete('tab');
+                } else {
+                    url.searchParams.set('tab', tabName);
+                }
+                window.history.replaceState({}, '', url.toString());
+            }
+        } catch (e) {}
+
+        if (shouldScroll) {
+            var anchor = document.getElementById('workspace-nav');
+            if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
     function openModal() {
         document.getElementById("contactModal").style.display = "flex";
     }
@@ -477,11 +531,15 @@
         document.getElementById("contactModal").style.display = "none";
     }
     window.onclick = function(event) {
-        const modal = document.getElementById("contactModal");
-        if (event.target === modal) {
-            modal.style.display = "none";
-        }
+        var modal = document.getElementById("contactModal");
+        if (event.target === modal) modal.style.display = "none";
     }
+
+    window.addEventListener('DOMContentLoaded', function() {
+        var params = new URLSearchParams(window.location.search);
+        var initialTab = params.get('tab') || 'requests';
+        switchInessaTab(initialTab, false);
+    });
     </script>
 </body>
 </html>
